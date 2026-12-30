@@ -77,18 +77,6 @@ Orijinal X-UI projesinin geliştirilmiş bir çatallaması (fork) olarak inşa e
 bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh)
 ```
 
-Belirli bir sürümü kurmak için, etiketini (ör. `v3.7.0`) ekleyin:
-
-```bash
-bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh) v3.7.0
-```
-
-Sürekli güncellenen **dev** sürümünü (kararlı bir sürüm değil; `main` dalından her commit'te oluşturulan en son ön sürüm) kurmak için `dev-latest` değerini geçirin:
-
-```bash
-bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh) dev-latest
-```
-
 Kurulum sırasında rastgele bir kullanıcı adı, şifre ve erişim yolu oluşturulur. Kurulumdan sonra, hizmeti başlatabileceğiniz/durdurabileceğiniz, giriş bilgilerinizi görüntüleyebileceğiniz veya sıfırlayabileceğiniz, SSL sertifikalarını yönetebileceğiniz ve çok daha fazlasını yapabileceğiniz yönetim menüsünü açmak için terminalde `x-ui` komutunu çalıştırın.
 
 Her yayın dosyası, yanında bir `.sha256` sağlama toplamıyla birlikte yayımlanır. Hem `install.sh` hem de güncelleyici, arşivi bu toplama karşı doğrular ve uyuşmazlık halinde işlemi durdurur.

@@ -1,6 +1,6 @@
 ---
 title: Установка
-description: Установите 3x-ui с помощью официального скрипта (стабильная, фиксированная или dev-сборка), в автоматическом режиме / через cloud-init либо в Docker — и выберите SQLite или PostgreSQL.
+description: Установите 3x-ui с помощью официального скрипта, в автоматическом режиме / через cloud-init либо в Docker — и выберите SQLite или PostgreSQL.
 icon: Download
 ---
 
@@ -25,19 +25,6 @@ Virtuozzo, Arch, Manjaro, openSUSE (Tumbleweed/Leap), Alpine — а также �
 
 ```bash title="latest stable"
 bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh)
-```
-
-Чтобы установить **конкретную версию**, добавьте её тег:
-
-```bash title="pinned version"
-bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh) v3.4.0
-```
-
-Чтобы установить скользящую **dev**-сборку (последний предварительный релиз по
-каждому коммиту из `main` — не стабильный релиз), передайте `dev-latest`:
-
-```bash title="rolling dev build"
-bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh) dev-latest
 ```
 
 По завершении запишите выведенные данные для входа и выполните `x-ui`, чтобы

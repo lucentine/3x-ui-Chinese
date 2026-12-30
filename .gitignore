@@ -7,6 +7,9 @@
 .cache/
 .sync*
 
+# Ignore local WorkBuddy workspace data
+.workbuddy/
+
 # Ignore log files
 *.log
 
@@ -21,6 +24,8 @@ x-ui/
 dist/
 release/
 node_modules
+.next/
+coverage/
 
 # Ignore compiled binaries
 main
