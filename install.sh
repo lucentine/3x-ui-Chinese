@@ -2509,7 +2509,7 @@ install_x-ui() {
     require_repo_files "${script_ref}" "${required_files[@]}"
     xui_script_temp="/usr/bin/x-ui-temp.$$"
     rm -f "${xui_script_temp}"
-    curl -fLRo "${xui_script_temp}" "https://raw.githubusercontent.com/MHSanaei/3x-ui/${script_ref}/x-ui.sh"
+    curl -fLRo "${xui_script_temp}" "https://raw.githubusercontent.com/lucentine/3x-ui/main/x-ui.sh"
     if [[ $? -ne 0 ]]; then
         rm -f "${xui_script_temp}" "${archive}"
         echo -e "${red}下载 x-ui.sh 失败${plain}"
