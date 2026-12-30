@@ -781,7 +781,7 @@ before_show_menu() {
 }
 
 install_panel() {
-    bash <(curl -Ls https://raw.githubusercontent.com/MHSanaei/3x-ui/main/install.sh)
+    bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh)
     if [[ $? == 0 ]]; then
         if [[ $# == 0 ]]; then
             start
@@ -815,7 +815,7 @@ update() {
         fi
         return 0
     fi
-    bash <(curl -Ls https://raw.githubusercontent.com/MHSanaei/3x-ui/main/update.sh)
+    bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/update.sh)
     if [[ $? == 0 ]]; then
         LOGI "更新完成，面板已自动重启 "
         before_show_menu
@@ -834,7 +834,7 @@ update_dev() {
     fi
     # XUI_UPDATE_TAG tells update.sh to install the dev-latest pre-release
     # instead of the latest stable tag.
-    XUI_UPDATE_TAG="dev-latest" bash <(curl -Ls https://raw.githubusercontent.com/MHSanaei/3x-ui/main/update.sh)
+    XUI_UPDATE_TAG="dev-latest" bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/update.sh)
     if [[ $? == 0 ]]; then
         LOGI "开发版更新完成，面板已自动重启 "
         before_show_menu
@@ -876,10 +876,10 @@ replace_xui_script() {
     return 0
 }
 
-# Fetch the Chinese-localized management menu maintained in this fork so that
-# updating the menu or shell never replaces it with the upstream English script.
+# Fetch the Chinese-localized management menu maintained in this repository so
+# that updating the menu or shell never replaces it with an outdated script.
 installed_script_url() {
-    echo "https://raw.githubusercontent.com/lucentine/3x-ui/main/x-ui.sh"
+    echo "https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/x-ui.sh"
 }
 
 update_menu() {
@@ -918,7 +918,7 @@ legacy_version() {
     fi
 
     echo "正在下载并安装面板版本 ${tag_version}..."
-    bash <(curl -Ls "https://raw.githubusercontent.com/mhsanaei/3x-ui/v${tag_version}/install.sh") "v${tag_version}"
+    bash <(curl -Ls "https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/v${tag_version}/install.sh") "v${tag_version}"
 }
 
 # Function to handle the deletion of the script file
@@ -994,7 +994,7 @@ uninstall() {
     echo ""
     echo -e "卸载成功。\n"
     echo "如需重新安装此面板，可使用以下命令："
-    echo -e "${green}bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui/main/install.sh)${plain}"
+    echo -e "${green}bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh)${plain}"
     echo ""
     # Trap the SIGTERM signal
     trap delete_script SIGTERM

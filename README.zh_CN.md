@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MHSanaei/3x-ui/releases"><img src="https://img.shields.io/github/v/release/mhsanaei/3x-ui" alt="Release"></a>
-  <a href="https://github.com/MHSanaei/3x-ui/actions"><img src="https://img.shields.io/github/actions/workflow/status/mhsanaei/3x-ui/release.yml.svg" alt="Build"></a>
-  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/mhsanaei/3x-ui.svg" alt="GO Version"></a>
-  <a href="https://github.com/MHSanaei/3x-ui/releases/latest"><img src="https://img.shields.io/github/downloads/mhsanaei/3x-ui/total.svg" alt="Downloads"></a>
+  <a href="https://github.com/lucentine/3x-ui-Chinese/releases"><img src="https://img.shields.io/github/v/release/lucentine/3x-ui-Chinese" alt="Release"></a>
+  <a href="https://github.com/lucentine/3x-ui-Chinese/actions"><img src="https://img.shields.io/github/actions/workflow/status/lucentine/3x-ui-Chinese/release.yml.svg" alt="Build"></a>
+  <a href="#"><img src="https://img.shields.io/github/go-mod/go-version/lucentine/3x-ui-Chinese.svg" alt="GO Version"></a>
+  <a href="https://github.com/lucentine/3x-ui-Chinese/releases/latest"><img src="https://img.shields.io/github/downloads/lucentine/3x-ui-Chinese/total.svg" alt="Downloads"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.en.html"><img src="https://img.shields.io/badge/license-GPL%20V3-blue.svg?longCache=true" alt="License"></a>
   <a href="https://pkg.go.dev/github.com/mhsanaei/3x-ui/v3"><img src="https://pkg.go.dev/badge/github.com/mhsanaei/3x-ui/v3.svg" alt="Go Reference"></a>
   <a href="https://docs.sanaei.dev"><img src="https://img.shields.io/badge/docs-docs.sanaei.dev-22d3ee" alt="Documentation"></a>
@@ -74,19 +74,19 @@
 ## 快速开始
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui/main/install.sh)
+bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh)
 ```
 
 若要安装特定版本，请在命令后附加对应的标签（例如 `v3.7.0`）：
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui/main/install.sh) v3.7.0
+bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh) v3.7.0
 ```
 
 若要安装滚动更新的 **dev** 版本（来自 `main` 的最新逐次提交预发布版本，而非稳定版本），请传入 `dev-latest`：
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui/main/install.sh) dev-latest
+bash <(curl -Ls https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh) dev-latest
 ```
 
 本 fork 的交互式安装菜单与提示已提供中文版本。
@@ -148,7 +148,7 @@ docker compose --profile postgres up -d
 该镜像捆绑了 Fail2ban（默认启用），用于强制执行按客户端的 **IP 限制**。Fail2ban 使用 `iptables` 封禁违规者，这需要 `NET_ADMIN` 权限。`docker-compose.yml` 已通过 `cap_add` 授予该权限；如果您改用 `docker run` 启动容器，请自行添加这些权限，否则封禁只会被记录而永远不会生效：
 
 ```bash
-docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/mhsanaei/3x-ui
+docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/lucentine/3x-ui-chinese
 ```
 
 ## 环境变量
@@ -185,11 +185,12 @@ English · فارسی · العربية · 中文（简体） · 中文（繁體
 
 ## 本 Fork 的改动说明
 
-基于上游 [`MHSanaei/3x-ui`](https://github.com/MHSanaei/3x-ui) **v3.13.5**（本地化完成于 2026-12-30）。本 fork 仅将安装脚本与管理菜单本地化为中文，面板服务端、Web 界面及核心逻辑均未改动。
+源自上游 [`MHSanaei/3x-ui`](https://github.com/MHSanaei/3x-ui) **v3.13.5**（本地化完成于 2026-12-30）。本仓库现已作为独立版本维护：安装脚本、管理菜单、发行包下载、更新检查与 Docker 镜像引用均指向 `lucentine/3x-ui-Chinese`。
 
-- `install.sh` —— 交互式安装菜单、选项、询问及状态/错误提示已翻译为中文；安装时从本 fork 的 `main` 分支下载中文化的 `x-ui.sh`。
-- `x-ui.sh` —— 30 项主管理菜单及全部子菜单（SSL 证书、防火墙、IP 限制、Fail2ban、Geo 文件、LibreSpeed、PostgreSQL、SSH 端口转发、日志、BBR、Web 基础路径等）已翻译为中文；「更新管理菜单」与脚本更新时同样从本 fork 的 `main` 分支获取 `x-ui.sh`，避免中文菜单被上游英文版覆盖。
-- `README.md`、`README.zh_CN.md` —— 安装命令改为指向本 fork 的 `main/install.sh`，并新增本改动说明。
+- `install.sh` —— 交互式安装菜单、选项、询问及状态/错误提示已翻译为中文；安装时从本仓库 `main` 分支下载中文化的 `x-ui.sh`，发行包、校验和、`x-ui.rc` 与 systemd 服务文件均从 `lucentine/3x-ui-Chinese` 获取。
+- `x-ui.sh` —— 30 项主管理菜单及全部子菜单（SSL 证书、防火墙、IP 限制、Fail2ban、Geo 文件、LibreSpeed、PostgreSQL、SSH 端口转发、日志、BBR、Web 基础路径等）已翻译为中文；「更新管理菜单」与脚本更新时同样从本仓库 `main` 分支获取 `x-ui.sh`。
+- `update.sh` 与 `internal/web/service/panel/panel.go` —— 版本检查、更新脚本下载与 Release API 均指向 `lucentine/3x-ui-Chinese`。
+- `README.md`、`README.zh_CN.md`、`docs/`、`.github/`、`frontend/`、`deploy/` —— 安装命令、仓库链接、徽章与 GHCR 镜像（`ghcr.io/lucentine/3x-ui-chinese`）均指向本仓库。
 
 有意保留未改动的内容：与 `scripts/lib/ip-ssl.sh` 共享的自动生成 IPv6/IP-SSL 辅助块、脚本与测试依赖的内部匹配字符串，以及少量被上游测试断言的校验/诊断消息（因此这些个别提示仍为英文）。
 
@@ -234,14 +235,14 @@ English · فارسی · العربية · 中文（简体） · 中文（繁體
 
 <a href="https://www.star-history.com/?repos=mhsanaei%2F3x-ui&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=mhsanaei/3x-ui&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=mhsanaei/3x-ui&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=mhsanaei/3x-ui&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=lucentine/3x-ui-Chinese&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=lucentine/3x-ui-Chinese&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=lucentine/3x-ui-Chinese&type=date&legend=top-left" />
  </picture>
 </a>
 
 <p align="center">
- <a href="https://www.star-history.com/mhsanaei/3x-ui">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=MHSanaei/3x-ui&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=MHSanaei/3x-ui&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=MHSanaei/3x-ui&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=MHSanaei/3x-ui&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=MHSanaei/3x-ui&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=MHSanaei/3x-ui&type=trending" /></picture>
+ <a href="https://www.star-history.com/lucentine/3x-ui-Chinese">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=lucentine/3x-ui-Chinese&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=lucentine/3x-ui-Chinese&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=lucentine/3x-ui-Chinese&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=lucentine/3x-ui-Chinese&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=lucentine/3x-ui-Chinese&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=lucentine/3x-ui-Chinese&type=trending" /></picture>
  </a>
 </p>

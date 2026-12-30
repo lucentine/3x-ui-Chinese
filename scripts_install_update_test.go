@@ -573,7 +573,7 @@ fi
 			}
 			if tc.mode == "compact_tag" || tc.mode == "pretty_tag" {
 				if !strings.Contains(events, "archive-download ") ||
-					!strings.Contains(events, "https://github.com/MHSanaei/3x-ui/releases/download/v3.8.0/x-ui-linux-") ||
+					!strings.Contains(events, "https://github.com/lucentine/3x-ui-Chinese/releases/download/v3.8.0/x-ui-linux-") ||
 					!strings.Contains(events, ".tar.gz") {
 					t.Errorf("latest response did not download the expected release URL: %q", events)
 				}
@@ -869,8 +869,8 @@ find() {
 curl() {
     if [[ "$*" == *"releases/latest"* && "$*" == *"%{url_effective}"* ]]; then
         case "$TEST_MODE" in
-            bad_tag_redirect) printf 'https://github.com/MHSanaei/3x-ui/releases/tag/../v3.8.0' ;;
-            *) printf 'https://github.com/MHSanaei/3x-ui/releases/latest' ;;
+            bad_tag_redirect) printf 'https://github.com/lucentine/3x-ui-Chinese/releases/tag/../v3.8.0' ;;
+            *) printf 'https://github.com/lucentine/3x-ui-Chinese/releases/latest' ;;
         esac
         return 0
     fi
@@ -991,7 +991,7 @@ func TestResolveLatestTagFallsBackToCompactAPIResponse(t *testing.T) {
 	driver := `curl() {
     case "$*" in
         *api.github.com*) printf '%s' "$TEST_API_BODY" ;;
-        *releases/latest*) printf '%s' "${TEST_REDIRECT_URL:-https://github.com/MHSanaei/3x-ui/releases/latest}" ;;
+        *releases/latest*) printf '%s' "${TEST_REDIRECT_URL:-https://github.com/lucentine/3x-ui-Chinese/releases/latest}" ;;
     esac
 }
 ` + fn + `printf '%s' "$(resolve_latest_tag)"` + "\n"
@@ -1043,7 +1043,7 @@ func TestResolveLatestTagFallsBackToCompactAPIResponse(t *testing.T) {
 		defer cancel()
 		cmd := exec.CommandContext(ctx, bash, "-c", driver)
 		cmd.Env = append(filterEnv(os.Environ(), "XUI_", "TEST_"),
-			"TEST_REDIRECT_URL=https://github.com/MHSanaei/3x-ui/releases/tag/v3.13.0")
+			"TEST_REDIRECT_URL=https://github.com/lucentine/3x-ui-Chinese/releases/tag/v3.13.0")
 		out, err := cmd.CombinedOutput()
 		if err != nil || string(out) != "v3.13.0" {
 			t.Fatalf("resolve_latest_tag = %q (err=%v), want %q", out, err, "v3.13.0")

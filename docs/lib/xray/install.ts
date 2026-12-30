@@ -11,8 +11,8 @@ export interface InstallOptions {
   webBasePath: string;
 }
 
-const REPO_RAW = 'https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh';
-const IMAGE = 'ghcr.io/mhsanaei/3x-ui:latest';
+const REPO_RAW = 'https://raw.githubusercontent.com/lucentine/3x-ui-Chinese/main/install.sh';
+const IMAGE = 'ghcr.io/lucentine/3x-ui-chinese:latest';
 
 function isLatest(version: string): boolean {
   const v = version.trim().toLowerCase();
