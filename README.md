@@ -183,6 +183,18 @@ The panel UI is available in 14 languages:
 
 English · فارسی · العربية · 中文（简体） · 中文（繁體） · Español · Русский · Українська · Türkçe · Tiếng Việt · 日本語 · Bahasa Indonesia · Português (Brasil) · Slovenčina
 
+## Changes in This Fork
+
+Based on upstream [`MHSanaei/3x-ui`](https://github.com/MHSanaei/3x-ui) **v3.13.5** (Chinese localization completed on 2026-12-30). This fork only localizes the installer and management CLI into Chinese; the panel server, web UI, and core behavior are unchanged.
+
+- `install.sh` — interactive installation menus, options, prompts, and status/error messages translated into Chinese. The installer downloads the localized `x-ui.sh` from this fork's `main` branch.
+- `x-ui.sh` — the 30-option management menu and all submenus (SSL certificates, firewall, IP limit, Fail2ban, Geo files, LibreSpeed, PostgreSQL, SSH port forwarding, logs, BBR, Web Base Path, etc.) translated into Chinese. Both "Update Menu" and script updates fetch `x-ui.sh` from this fork's `main` branch so the Chinese menu is not overwritten by the upstream English script.
+- `README.md`, `README.zh_CN.md` — install commands point to this fork's `main/install.sh`, and this change note was added.
+
+Intentionally unchanged: the auto-generated IPv6/IP-SSL helper block shared with `scripts/lib/ip-ssl.sh`, internal string markers matched by scripts and tests, and a small number of diagnostic/validation messages asserted by upstream tests (those specific messages therefore remain in English).
+
+Commits: `3b52289` (installer localization), `89ae691` (docs and install source), `2bbdc12` (management menu localization and update source).
+
 ## Contributing
 
 Contributions are welcome. Please read the [Contributing Guide](/CONTRIBUTING.md) before opening an issue or pull request.

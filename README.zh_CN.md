@@ -183,6 +183,18 @@ docker run -d --cap-add=NET_ADMIN --cap-add=NET_RAW ... ghcr.io/mhsanaei/3x-ui
 
 English · فارسی · العربية · 中文（简体） · 中文（繁體） · Español · Русский · Українська · Türkçe · Tiếng Việt · 日本語 · Bahasa Indonesia · Português (Brasil) · Slovenčina
 
+## 本 Fork 的改动说明
+
+基于上游 [`MHSanaei/3x-ui`](https://github.com/MHSanaei/3x-ui) **v3.13.5**（本地化完成于 2026-12-30）。本 fork 仅将安装脚本与管理菜单本地化为中文，面板服务端、Web 界面及核心逻辑均未改动。
+
+- `install.sh` —— 交互式安装菜单、选项、询问及状态/错误提示已翻译为中文；安装时从本 fork 的 `main` 分支下载中文化的 `x-ui.sh`。
+- `x-ui.sh` —— 30 项主管理菜单及全部子菜单（SSL 证书、防火墙、IP 限制、Fail2ban、Geo 文件、LibreSpeed、PostgreSQL、SSH 端口转发、日志、BBR、Web 基础路径等）已翻译为中文；「更新管理菜单」与脚本更新时同样从本 fork 的 `main` 分支获取 `x-ui.sh`，避免中文菜单被上游英文版覆盖。
+- `README.md`、`README.zh_CN.md` —— 安装命令改为指向本 fork 的 `main/install.sh`，并新增本改动说明。
+
+有意保留未改动的内容：与 `scripts/lib/ip-ssl.sh` 共享的自动生成 IPv6/IP-SSL 辅助块、脚本与测试依赖的内部匹配字符串，以及少量被上游测试断言的校验/诊断消息（因此这些个别提示仍为英文）。
+
+对应提交：`3b52289`（安装脚本汉化）、`89ae691`（说明文件与安装源）、`2bbdc12`（管理菜单汉化与更新源）。
+
 ## 贡献
 
 欢迎贡献。在提交 issue 或 pull request 之前，请阅读[贡献指南](/CONTRIBUTING.md)。
